@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Four locked packages, past new advisories.** In the warehouse's lockfile, semver 3.1.1 to
+  3.1.3 (CVE-2026-140095) and Airflow's SMTP provider 3.2.1 to 3.2.2 (PYSEC-2026-4396). In the
+  frontend's, minimatch 11.0.4 to 11.0.9 (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and
+  GHSA-hqmv-qgp3-jx75), which takes its own helper, @isaacs/nonrecursive-glob-match, from 1.0.3
+  to 1.1.0, and cross-spawn 7.0.6 to 7.1.2 (GHSA-ghv9-86vm-4v8m). cross-spawn 7.1.2 was three
+  days old, so its whole change from 7.0.6 was read first: it alters how commands and arguments
+  are quoted for `cmd.exe` on Windows, and what runs on other systems is the same. Nothing else
+  in either lockfile moves, and the three audits pass again.
 - **Snowflake's connector, 4.8.1 to 5.2.0,** in the warehouse's `snowflake` group. The hold on it
   is lifted: version 5 is Snowflake's rewrite of the connector on a Rust core, dbt's Snowflake
   adapter has allowed it since 1.12.5, the version pinned here, and dlt sets no upper bound. The
