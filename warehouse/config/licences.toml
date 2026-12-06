@@ -1,0 +1,21 @@
+########################################################################
+#                                                                      #
+#                    warehouse/config/licences.toml                    #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-12-06
+# Last modified on:  2026-12-06
+#
+# Dependencies whose declared licence is outside the list the licences
+# check allows without a look. [reviewed]
+
+[waiting]
+text-unidecode = """\
+  Artistic License or GPL, by its LICENSE.txt (declared as Artistic \
+  License), found Dec 6, 2026. python-slugify requires it. Used as \
+  installed: nothing here changes or ships it."""
+databricks-zerobus-ingest-sdk = """\
+  No licence in its metadata, found Dec 6, 2026. The LICENSE file it \
+  ships is the Apache License 2.0. It comes with the databricks \
+  dependency group."""
