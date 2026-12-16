@@ -10,6 +10,9 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **semver 6.3.2 in the frontend's lock.** A new advisory names semver 6.0.0 to 6.3.1
+  (GHSA-rfgr-cjwv-66j6), which the build tools bring in, and turned the frontend's audit red. The
+  lock moves to 6.3.2, out since Nov 2, 2026, and nothing else in it changes.
 - **The warehouse leaves orjson out until it has a mended release.** Four advisories against orjson
   3.13.0, the newest release, have no fix (PYSEC-2026-4403 to 4406), and no release dlt accepts is
   clear of them, so the warehouse's audit had failed since Dec 11 and no dependency update could
