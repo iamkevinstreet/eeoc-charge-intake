@@ -5,7 +5,7 @@
 ########################################################################
 # Author:            Kevin Street
 # Created on:        2026-11-09
-# Last modified on:  2026-12-06
+# Last modified on:  2026-12-16
 #
 # Packages the loaders and the build command, and sets ruff, mypy and
 # pytest to the code standard. Airflow and the Databricks and Snowflake
@@ -57,6 +57,12 @@ snowflake = [
   "dlt[snowflake]==1.32.0",
   "snowflake-connector-python==5.2.0",
 ]
+
+[tool.uv]
+# orjson 3.13.0, the newest, has four open advisories and no release that mends them (PYSEC-2026-4403 to
+# 4406). Only dlt asks for it, and dlt runs on simplejson without it, so it stays out of the lock. Take
+# this line out when a mended release is out.
+exclude-dependencies = ["orjson"]
 
 [tool.uv.sources]
 kds-args = { git = "https://github.com/iamkevinstreet/utils", subdirectory = "args", rev = "09047eb2fbe69745b66d4c87968a8f67a2a60fa9" }

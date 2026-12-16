@@ -10,6 +10,13 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **The warehouse leaves orjson out until it has a mended release.** Four advisories against orjson
+  3.13.0, the newest release, have no fix (PYSEC-2026-4403 to 4406), and no release dlt accepts is
+  clear of them, so the warehouse's audit had failed since Dec 11 and no dependency update could
+  land. Only dlt asks for orjson, and dlt runs on simplejson when it is not installed, so
+  `warehouse/pyproject.toml` excludes it and the lock no longer holds it. A build with it and a
+  build without it have the same rows in every table and view but dlt's own state tables, which
+  change on every run. The exclusion comes out when a mended release is out.
 - **The toolkit, v0.8.0 to v0.8.5.** Every `kds-*` package, in the backend and in the warehouse,
   moves to utils v0.8.5, and the three checks the workflows take from it (hours, licences,
   sign-offs) move with them, so the project pins one commit of the toolkit. Nothing in this
