@@ -29,7 +29,7 @@ dependencies = [
   # dlt supports DuckDB below 2.0, so the lock holds DuckDB 1.5.
   "dlt[duckdb]==1.32.0",
   "dbt-core==1.12.6",
-  "dbt-duckdb==1.11.1",
+  "dbt-duckdb==1.12.0",
   "jsonschema>=4.23",
   "openpyxl>=3.1",
 ]
@@ -42,20 +42,20 @@ dev = [
   "mypy>=1.13",
   "pip-audit>=2.7",
   "pytest>=8.3",
-  "ruff==0.17.6",
+  "ruff==0.17.7",
   "types-PyYAML>=6.0",
   "types-jsonschema>=4.23",
   "types-openpyxl>=3.1",
   "kds-standards>=0.8.0,<0.9",
 ]
-airflow = ["apache-airflow==3.4.0"]
+airflow = ["apache-airflow==3.4.1"]
 databricks = ["dbt-databricks==1.13.1", "dlt[databricks]==1.32.0"]
 # dbt's adapter and dlt's destination both run on Snowflake's connector, so it is pinned here too:
 # a new version of it arrives as a change of its own, as 5.0 did, its rewrite on a Rust core.
 snowflake = [
-  "dbt-snowflake==1.12.5",
+  "dbt-snowflake==1.12.6",
   "dlt[snowflake]==1.32.0",
-  "snowflake-connector-python==5.2.0",
+  "snowflake-connector-python==5.4.0",
 ]
 
 [tool.uv]
