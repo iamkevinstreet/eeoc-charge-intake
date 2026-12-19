@@ -11,6 +11,8 @@ has accepted, edited or rejected each field.
 
 Case study: <https://kevindstreet.com/projects/eeoc-charge-intake-extraction/>
 
+Interested in how this was developed or tested? Or just interested in talking? Email [info@kevindstreet.com](mailto:info@kevindstreet.com?subject=From%20GitHub%3A%20eeoc-charge-intake). One or two sentences is enough to start.
+
 ![The review screen: the record on the left, the document on the right, the quoted text highlighted](docs/review.gif)
 
 This repository begins with a release snapshot of the project, made on Dec 6, 2026. The work
