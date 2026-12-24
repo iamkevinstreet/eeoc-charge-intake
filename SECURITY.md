@@ -37,7 +37,7 @@ see "Unresolved" in the [README](README.md) before running it anywhere shared.
 | Reading files through the service | Samples are looked up by id in the generated set, and ids and review ids must match fixed patterns; no route takes a path |
 | A server reachable by others | Neither the service nor the dashboard has sign-in, so the settings refuse any address but this machine's for both |
 | DNS rebinding to a local server | Requests addressed to any host name not in `[api] allowed_hosts` are refused |
-| Abuse of the model | A per-client limit on extractions, a budget per process, a size limit on every request body, and a body that does not declare its length is refused |
+| Abuse of the model | A per-client limit on extractions, a budget per process, a size limit on every request body, and a body sent in chunks, or one that does not declare its length, is refused |
 | The review screen in a browser | A content security policy that allows only the service's own files, no framing, no MIME sniffing and no referrer |
 | Personal data in logs | Document text is never logged; `kds.logs` redacts emails, phone numbers and ID-like numbers from everything that is |
 | Orders planted in a document | The model is told the pages are data and never instructions; a guard flags every sentence that gives an AI model orders, and the review screen lists each with its page; the evaluation plants such a note in every 25th charge and counts any field that took a planted value |

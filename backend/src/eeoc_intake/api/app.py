@@ -6,7 +6,7 @@
 """
 Author:            Kevin Street
 Created on:        2026-10-29
-Last modified on:  2026-11-07
+Last modified on:  2026-12-24
 
 Builds the HTTP app: its startup, request ids, security headers,
 allowed hosts, body limits and the review screen. Every response
@@ -99,6 +99,8 @@ UPLOAD_PATH: Final = f"{PREFIX}/extract"
 BODY_METHODS: Final = frozenset({"POST", "PUT", "PATCH"})
 # log.debug("Names the length header")
 CONTENT_LENGTH: Final = "content-length"
+# log.debug("Names the header of a body sent in chunks, whose size no header can be trusted for")
+CHUNKED: Final = "transfer-encoding"
 # log.debug("Names the error message key")
 DETAIL: Final = "detail"
 # log.debug("Names the key an operation in the API schema keeps its description under")
@@ -330,9 +332,10 @@ async def _answer(
 ) -> Response:
     """Refuses a body with no declared length or one over the limit.
 
-    A chunked body declares no length, so it could only be measured by
-    reading it; it is refused instead. An error nobody planned for
-    becomes a plain 500 here, so it still carries the headers.
+    A chunked body could only be measured by reading it, so it is
+    refused instead, even beside a Content-Length: the server reads the
+    chunks and ignores the length. An error nobody planned for becomes a
+    plain 500 here, so it still carries the headers.
 
     Args:
         request: The request. Required.
@@ -352,8 +355,8 @@ async def _answer(
     max_body = required(max_body=max_body)
     # log.debug("Reads the declared length")
     length = request.headers.get(CONTENT_LENGTH)
-    # log.debug("Refuses a body that does not declare its length")
-    if length is None and request.method in BODY_METHODS:
+    # log.debug("Refuses a body sent in chunks, or one that does not declare its length")
+    if CHUNKED in request.headers or (length is None and request.method in BODY_METHODS):
         # log.debug("Answers 411")
         return JSONResponse(
             {DETAIL: "send the body with a Content-Length"}, status.HTTP_411_LENGTH_REQUIRED

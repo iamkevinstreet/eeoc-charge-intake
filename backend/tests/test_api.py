@@ -6,7 +6,7 @@
 """
 Author:            Kevin Street
 Created on:        2026-10-29
-Last modified on:  2026-11-03
+Last modified on:  2026-12-24
 
 Tests the review service: evidence, one decision per field, the export
 gate, and the edge checks.
@@ -340,7 +340,7 @@ def test_other_host_names_are_refused(client: TestClient) -> None:
 
 # log.debug("Defines the test: bodies without or over a length are refused")
 def test_bodies_without_or_over_a_length_are_refused(client: TestClient) -> None:
-    """Checks for 411 without Content-Length and 413 over the limit.
+    """Checks for 411 on a chunked body and 413 over the limit.
 
     Args:
         client: A started client in demo mode, over the ten samples.
@@ -349,8 +349,14 @@ def test_bodies_without_or_over_a_length_are_refused(client: TestClient) -> None
     route = f"{API}/reviews/0123456789/decisions"
     # log.debug("Sends a chunked body, which declares no length")
     chunked = client.post(route, content=iter([b"{}"]))
-    # log.debug("Checks 411")
-    assert chunked.status_code == 411
+    # log.debug("Sends more than the limit in chunks beside a small length, which servers ignore")
+    hidden = client.post(
+        route,
+        content=iter([b"x" * 70_000]),
+        headers={"Transfer-Encoding": "chunked", "Content-Length": "10"},
+    )
+    # log.debug("Checks 411 for both")
+    assert (chunked.status_code, hidden.status_code) == (411, 411)
     # log.debug("Sends a JSON body over the small limit")
     big = client.post(route, content=b"x" * 70_000, headers={"Content-Type": "application/json"})
     # log.debug("Checks 413")

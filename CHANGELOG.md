@@ -10,6 +10,10 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **A small Content-Length no longer hides a large body.** A body with no declared length was refused,
+  but a request that declared 10 bytes and then sent 3 MB in chunks passed the size check: the
+  server reads the chunks and ignores the length. A body sent in chunks now gets 411 whatever it
+  declares.
 - **parse5 8.1.0 to 8.1.1 in the frontend's lock,** past a new advisory (GHSA-wp8c-jm64-5g84, high).
   Only jsdom asks for it, for the review screen's tests, so nothing the screen ships holds it. The
   other two apps already have 8.1.1.
