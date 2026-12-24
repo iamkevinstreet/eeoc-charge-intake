@@ -263,7 +263,8 @@ folder so no `config/.env` leaks in, generate their documents from fixed seeds, 
 retries take an injected wait. CI runs
 the checks, the tests and the smoke run on every push to `main` and every pull request, with the
 dependency audits, CodeQL and a secrets scan of the whole history. The live evaluation is started by
-hand.
+hand. Before it runs, one request that costs nothing asks the provider whether the key is
+accepted, and a key it rejects stops the job with the name of the secret to renew.
 
 ## Security
 

@@ -26,6 +26,13 @@ names belongs to that history and is not in this repository.
   `runs.csv` holds the run's prices, which it does not: the date of the list prices is in each run's
   results JSON. `config/README.md` left `[data] reviews` and `[exports] id_digits` out of its list
   of every setting.
+- **The live evaluation asks whether its key is accepted.** Before the run, the `eval-live`
+  workflow sends one GET to the provider's list of models, which costs nothing: Anthropic's with
+  `ANTHROPIC_API_KEY`, OpenAI's with `OPENAI_API_KEY`, and none for a provider that makes no
+  network call. A 401 or 403 fails the job with one line that names the secret to renew, and only
+  the status is read, so nothing of the key is printed. Until now a key the provider rejected
+  showed only as every document failing, after the documents were generated and the run was made.
+  Tried with a made-up key, each provider answers 401.
 - **A way to write from here.** Under the link to the case study, the README gives the email address,
   with a subject that says the email came from this repository, so a reader who found the project on
   GitHub can write without going to the site first.

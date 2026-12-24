@@ -5,10 +5,11 @@
 ########################################################################
 # Author:            Kevin Street
 # Created on:        2026-10-15
-# Last modified on:  2026-12-06
+# Last modified on:  2026-12-24
 #
 # Runs by hand: the extraction evaluation with a real model, then its
-# figures, CSV files and index.
+# figures, CSV files and index. It first asks the provider whether the
+# key is accepted.
 #
 # Every job checks the permitted hours first, and does not start when it
 # could still be running on a weekday between 7:00 AM and 5:00 PM in
@@ -21,6 +22,11 @@ name: eval-live
 # and never appears in logs (kds.logs redacts, and the adapter stops at the budget). Results are
 # committed to the eval-results branch and uploaded as an artifact; merging that branch into main
 # publishes them.
+#
+# Before the run, one GET of the provider's list of models, which costs nothing, asks whether the
+# key is accepted: Anthropic's for ANTHROPIC_API_KEY, OpenAI's for OPENAI_API_KEY, and none for a
+# provider that makes no network call. A 401 or 403 fails the job with one line that names the
+# secret to renew. Only the status is read, so nothing of the key is printed.
 #
 # Each run also keeps its spans beside its results (<run>-<time>.spans.jsonl), and sends them to
 # Langfuse when the LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY repository secrets are set
@@ -104,6 +110,31 @@ jobs:
             echo "ANTHROPIC_API_KEY is not set as a repository secret"; exit 1; fi
           if [ "$LLM_PROVIDER" = "openai" ] && [ -z "$OPENAI_API_KEY" ]; then
             echo "OPENAI_API_KEY is not set as a repository secret"; exit 1; fi
+
+      - name: Check the provider accepts the key
+        run: |
+          ask() {
+            curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 \
+              "$@" || true
+          }
+          case "$LLM_PROVIDER" in
+            anthropic)
+              secret=ANTHROPIC_API_KEY
+              status=$(ask https://api.anthropic.com/v1/models \
+                --header "x-api-key: ${ANTHROPIC_API_KEY}" \
+                --header "anthropic-version: 2023-06-01") ;;
+            openai)
+              secret=OPENAI_API_KEY
+              status=$(ask https://api.openai.com/v1/models \
+                --header "Authorization: Bearer ${OPENAI_API_KEY}") ;;
+            *)
+              echo "No key check for the ${LLM_PROVIDER} provider"; exit 0 ;;
+          esac
+          if [ "$status" = "401" ] || [ "$status" = "403" ]; then
+            echo "${LLM_PROVIDER} answered ${status}: renew the ${secret} repository secret"
+            exit 1
+          fi
+          echo "${LLM_PROVIDER} answered ${status} to the key check"
 
       - name: Generate the documents
         run: make samples
