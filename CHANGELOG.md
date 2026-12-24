@@ -10,6 +10,9 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **parse5 8.1.0 to 8.1.1 in the frontend's lock,** past a new advisory (GHSA-wp8c-jm64-5g84, high).
+  Only jsdom asks for it, for the review screen's tests, so nothing the screen ships holds it. The
+  other two apps already have 8.1.1.
 - **The backend's audit ignores one Pillow advisory until a mended release is out.** An advisory
   of Dec 22, 2026 names every Pillow up to 13.0.0, the newest (CVE-2026-137940,
   GHSA-rr9w-vmjp-9cg9): `ImageMath`'s integer divide or modulo of INT32_MIN by -1 crashes the
