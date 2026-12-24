@@ -9,7 +9,8 @@
 #
 # Runs by hand: the extraction evaluation with a real model, then its
 # figures, CSV files and index. It first asks the provider whether the
-# key is accepted.
+# key is accepted, and it publishes nothing from a run in which
+# documents failed and no model call succeeded.
 #
 # Every job checks the permitted hours first, and does not start when it
 # could still be running on a weekday between 7:00 AM and 5:00 PM in
@@ -27,6 +28,11 @@ name: eval-live
 # key is accepted: Anthropic's for ANTHROPIC_API_KEY, OpenAI's for OPENAI_API_KEY, and none for a
 # provider that makes no network call. A 401 or 403 fails the job with one line that names the
 # secret to renew. Only the status is read, so nothing of the key is printed.
+#
+# After the run, a run in which documents failed and no model call succeeded stops the job before
+# anything is published: no figures, CSV files or index are built, and nothing is uploaded or
+# committed. A run in which any model call succeeded is published with its failures, which are
+# part of what it measures.
 #
 # Each run also keeps its spans beside its results (<run>-<time>.spans.jsonl), and sends them to
 # Langfuse when the LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY repository secrets are set
@@ -143,6 +149,11 @@ jobs:
         run: |
           uv run --project backend --no-sync \
             python -m eeoc_intake.evals.run --name "live-${LLM_MODEL}"
+
+      - name: Stop before publishing a run in which no model call succeeded
+        run: |
+          uv run --project backend --no-sync \
+            python -m eeoc_intake.evals.gate --name "live-${LLM_MODEL}"
 
       - name: Figures, CSV files and index for the case study
         run: make publish

@@ -32,6 +32,7 @@ package and a file left out of it fails in the tests. Paths below are inside tha
 | `evals/score.py` | One extraction's scores: fields right, unsupported values, guesses, wrong blanks |
 | `evals/stats.py` | When a change between two runs is bigger than noise |
 | `evals/shares.py` | How a number and a share are written, by the same rules as the case study |
+| `evals/gate.py` | Whether a live run may be published: not when documents failed and no model call succeeded |
 | `evals/export.py`, `evals/index.py` | The Tableau CSV files and the index the case study reads |
 | `dashboard/` | The Dash dashboard and the Plotly figures the case study draws |
 
@@ -45,6 +46,7 @@ tested without HTTP.
 | `python -m eeoc_intake.api` | Serves the API, and the built review screen at `/` when `frontend/dist` exists |
 | `python -m eeoc_intake.core.generate` | Writes `[samples] count` documents from `[samples] seed` |
 | `python -m eeoc_intake.evals.run --name <name>` | Runs the evaluation; offline with the fake provider, live otherwise; `--dump N` saves N extractions whole |
+| `python -m eeoc_intake.evals.gate --name <name>` | Exits 1, with one line that says why, when the named live run must not be published |
 | `python -m eeoc_intake.dashboard` | Serves the dashboard; `--export-figures` writes the case study's figures instead |
 | `python -m eeoc_intake.evals.export` | Writes the three Tableau CSV files |
 | `python -m eeoc_intake.evals.index` | Writes the index of committed results |

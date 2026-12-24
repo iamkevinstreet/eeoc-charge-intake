@@ -106,7 +106,7 @@ every model and checks the table's totals against the EEOC's own reports.
 - **Chosen solution:** the model reads both documents and quotes its evidence; the service checks
   every quote against its page and empties what it cannot find; a reviewer decides each field; the
   deadline is computed, not extracted.
-- **Test plan:** 77 backend, 13 review-screen and 29 warehouse tests; an offline smoke run on
+- **Test plan:** 82 backend, 13 review-screen and 29 warehouse tests; an offline smoke run on
   generated documents in CI; live runs by hand on 40 to 200 documents across five kinds of
   document, each scored per field against the known answers.
 - **Rollout:** local only; live results reviewed on a branch before they merge; the case study shows
@@ -264,7 +264,8 @@ retries take an injected wait. CI runs
 the checks, the tests and the smoke run on every push to `main` and every pull request, with the
 dependency audits, CodeQL and a secrets scan of the whole history. The live evaluation is started by
 hand. Before it runs, one request that costs nothing asks the provider whether the key is
-accepted, and a key it rejects stops the job with the name of the secret to renew.
+accepted, and a key it rejects stops the job with the name of the secret to renew. After it, a run
+in which documents failed and no model call succeeded stops the job before anything is published.
 
 ## Security
 

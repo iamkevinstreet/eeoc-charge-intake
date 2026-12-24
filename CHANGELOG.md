@@ -26,6 +26,14 @@ names belongs to that history and is not in this repository.
   `runs.csv` holds the run's prices, which it does not: the date of the list prices is in each run's
   results JSON. `config/README.md` left `[data] reviews` and `[exports] id_digits` out of its list
   of every setting.
+- **A live run in which no model call succeeded is not published.** After the run, the `eval-live`
+  workflow runs a new command, `python -m eeoc_intake.evals.gate`, which reads the run's newest
+  results and stops the job when documents failed and no model call succeeded: before the
+  figures, the CSV files and the index are built, and before anything is uploaded or committed to
+  `eval-results`. A live run's failures are part of what it measures, so a run in which any model
+  call succeeded is published as before. The line the command prints names each error by its
+  type, never by its message. 5 tests, so the backend has 82. None of the five live runs here had
+  a failure, so the command holds none of them back.
 - **The live evaluation asks whether its key is accepted.** Before the run, the `eval-live`
   workflow sends one GET to the provider's list of models, which costs nothing: Anthropic's with
   `ANTHROPIC_API_KEY`, OpenAI's with `OPENAI_API_KEY`, and none for a provider that makes no
