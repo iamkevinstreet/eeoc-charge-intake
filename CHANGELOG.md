@@ -22,7 +22,10 @@ names belongs to that history and is not in this repository.
   warehouse's has, with this one id and the reason beside it. The id comes out when a mended
   Pillow is out.
 - **The READMEs, checked against the code.** The README said 18 warehouse tests where there are 29,
-  and `frontend/README.md` said 11 review-screen tests where there are 13.
+  and `frontend/README.md` said 11 review-screen tests where there are 13. `data/README.md` said
+  `runs.csv` holds the run's prices, which it does not: the date of the list prices is in each run's
+  results JSON. `config/README.md` left `[data] reviews` and `[exports] id_digits` out of its list
+  of every setting.
 - **A way to write from here.** Under the link to the case study, the README gives the email address,
   with a subject that says the email came from this repository, so a reader who found the project on
   GitHub can write without going to the site first.

@@ -52,6 +52,7 @@ reads.
 | `[data] smoke` | `data/evals/smoke` | Offline smoke results, never committed |
 | `[data] extractions` | `data/extractions` | Whole extractions a live run saves for the case study |
 | `[data] export` | `data/export` | The CSV files for Tableau |
+| `[data] reviews` | `data/reviews` | Each live run replayed as reviewed exports, for the warehouse |
 | `[data] figures` | `figures.json` | The case study's figures, written into the results folder |
 | `[samples] count` | `30` | How many documents to generate |
 | `[samples] seed` | `2026` | The seed; the same seed always makes the same documents |
@@ -67,6 +68,7 @@ reads.
 | `[reviews] store` | `memory` | `memory`, for the demo and the tests, or `postgres`, at `REVIEWS_DATABASE_URL` in `config/.env` |
 | `[exports] folder` | blank | A folder each export is also written to, as `<review_id>-<time>.json`; blank writes none |
 | `[exports] contract` | `eeoc-review-export/v1` | The export contract's name and version, written in every export |
+| `[exports] id_digits` | `10` | The hex digits of a review's id, as the contract's pattern says |
 | `[api] allowed_origins` | `http://localhost:5173` | Browser origins allowed to call the API |
 | `[api] allowed_hosts` | `localhost`, `127.0.0.1` | Host names requests may be addressed to |
 | `[dashboard] host` | `127.0.0.1` | The address the dashboard listens on: this machine only |

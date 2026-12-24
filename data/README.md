@@ -61,7 +61,7 @@ tables as the dashboard, so both show the same numbers:
 
 | File | One row per | Holds |
 | --- | --- | --- |
-| `export/runs.csv` | evaluation run | the run's model, date, documents, prices and summary |
+| `export/runs.csv` | evaluation run | the run's model, date, documents and summary |
 | `export/documents.csv` | document in a run | its kind, scores, time and cost |
 | `export/fields.csv` | document and field | correct (0 or 1), the value returned, the value expected |
 
@@ -83,7 +83,7 @@ repository without running anything.
 | Field by kind of document | `field` | `case_kind`, then `Documents of this kind` | square, colour `AVG(correct)` | Sequential single-hue colour, 0 to 1. The second column field puts the number of documents under each kind. |
 | Runs over time | `started_at` (exact date) | `AVG(field_accuracy)` from documents | line, colour `model` | One line per model, label the last point. |
 | Time per document | `run` | `latency_ms` / 1000 | box plot | Each dot is a document; hover shows `case_id`. |
-| Cost per document | `run` | `AVG(cost_usd)` | bar | List prices as of the run; see `prices_as_of`. |
+| Cost per document | `run` | `AVG(cost_usd)` | bar | List prices as of the run; see `prices_as_of` in the run's results JSON. |
 | What went wrong | `run`, `case_id`, `field` | `value` (shown as Returned), `expected`, `removed_by_verification` | text | Filter `correct = 0`: the reviewer's view of failures. |
 
 A dashboard with the accuracy bars, the field by kind grid and the failure table reads well on one
