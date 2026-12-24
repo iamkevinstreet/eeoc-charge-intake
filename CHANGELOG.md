@@ -37,8 +37,9 @@ names belongs to that history and is not in this repository.
 - **The live evaluation asks whether its key is accepted.** Before the run, the `eval-live`
   workflow sends one GET to the provider's list of models, which costs nothing: Anthropic's with
   `ANTHROPIC_API_KEY`, OpenAI's with `OPENAI_API_KEY`, and none for a provider that makes no
-  network call. A 401 or 403 fails the job with one line that names the secret to renew, and only
-  the status is read, so nothing of the key is printed. Until now a key the provider rejected
+  network call. A 401 or 403 fails the job with one line that names the secret to renew, any other
+  answer but a 200 fails it with the status, and the key goes to curl on standard input, so nothing
+  of it is printed. Until now a key the provider rejected
   showed only as every document failing, after the documents were generated and the run was made.
   Tried with a made-up key, each provider answers 401.
 - **A way to write from here.** Under the link to the case study, the README gives the email address,

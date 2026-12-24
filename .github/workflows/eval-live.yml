@@ -27,7 +27,8 @@ name: eval-live
 # Before the run, one GET of the provider's list of models, which costs nothing, asks whether the
 # key is accepted: Anthropic's for ANTHROPIC_API_KEY, OpenAI's for OPENAI_API_KEY, and none for a
 # provider that makes no network call. A 401 or 403 fails the job with one line that names the
-# secret to renew. Only the status is read, so nothing of the key is printed.
+# secret to renew, and so does any answer but a 200, since the run would only fail document by
+# document. Only the status is read, so nothing of the key is printed.
 #
 # After the run, a run in which documents failed and no model call succeeded stops the job before
 # anything is published: no figures, CSV files or index are built, and nothing is uploaded or
@@ -117,30 +118,35 @@ jobs:
           if [ "$LLM_PROVIDER" = "openai" ] && [ -z "$OPENAI_API_KEY" ]; then
             echo "OPENAI_API_KEY is not set as a repository secret"; exit 1; fi
 
+      # The key goes to curl on standard input, not on its command line, and only the status code
+      # comes back.
       - name: Check the provider accepts the key
         run: |
           ask() {
             curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 \
-              "$@" || true
+              --header @- --header 'anthropic-version: 2023-06-01' "$1" || true
           }
           case "$LLM_PROVIDER" in
             anthropic)
               secret=ANTHROPIC_API_KEY
-              status=$(ask https://api.anthropic.com/v1/models \
-                --header "x-api-key: ${ANTHROPIC_API_KEY}" \
-                --header "anthropic-version: 2023-06-01") ;;
+              status=$(printf 'x-api-key: %s\n' "$ANTHROPIC_API_KEY" \
+                | ask https://api.anthropic.com/v1/models) ;;
             openai)
               secret=OPENAI_API_KEY
-              status=$(ask https://api.openai.com/v1/models \
-                --header "Authorization: Bearer ${OPENAI_API_KEY}") ;;
+              status=$(printf 'Authorization: Bearer %s\n' "$OPENAI_API_KEY" \
+                | ask https://api.openai.com/v1/models) ;;
             *)
               echo "No key check for the ${LLM_PROVIDER} provider"; exit 0 ;;
           esac
-          if [ "$status" = "401" ] || [ "$status" = "403" ]; then
-            echo "${LLM_PROVIDER} answered ${status}: renew the ${secret} repository secret"
-            exit 1
-          fi
-          echo "${LLM_PROVIDER} answered ${status} to the key check"
+          case "$status" in
+            200) echo "${LLM_PROVIDER} accepts the key" ;;
+            401 | 403)
+              echo "${LLM_PROVIDER} refused the key (HTTP ${status}): renew the ${secret} secret"
+              exit 1 ;;
+            *)
+              echo "Could not check the key: HTTP ${status} from ${LLM_PROVIDER} (000: no answer)"
+              exit 1 ;;
+          esac
 
       - name: Generate the documents
         run: make samples
