@@ -106,7 +106,7 @@ every model and checks the table's totals against the EEOC's own reports.
 - **Chosen solution:** the model reads both documents and quotes its evidence; the service checks
   every quote against its page and empties what it cannot find; a reviewer decides each field; the
   deadline is computed, not extracted.
-- **Test plan:** 77 backend, 13 review-screen and 18 warehouse tests; an offline smoke run on
+- **Test plan:** 77 backend, 13 review-screen and 29 warehouse tests; an offline smoke run on
   generated documents in CI; live runs by hand on 40 to 200 documents across five kinds of
   document, each scored per field against the known answers.
 - **Rollout:** local only; live results reviewed on a branch before they merge; the case study shows

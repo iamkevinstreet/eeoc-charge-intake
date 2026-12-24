@@ -16,7 +16,7 @@ npm run dev           # http://localhost:5173
 npm run lint          # ESLint (typescript-eslint strict, with types) and Stylelint
 npm run format:check  # Prettier
 npm run typecheck     # tsc
-npm test              # 11 tests with Vitest and Testing Library
+npm test              # 13 tests with Vitest and Testing Library
 npm run build         # the production build, in dist/
 ```
 

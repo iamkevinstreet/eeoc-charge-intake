@@ -21,6 +21,8 @@ names belongs to that history and is not in this repository.
   reportlab takes `Image` and `ImageChops`. The Makefile gains an `AUDIT_IGNORES` list, as the
   warehouse's has, with this one id and the reason beside it. The id comes out when a mended
   Pillow is out.
+- **The READMEs, checked against the code.** The README said 18 warehouse tests where there are 29,
+  and `frontend/README.md` said 11 review-screen tests where there are 13.
 - **A way to write from here.** Under the link to the case study, the README gives the email address,
   with a subject that says the email came from this repository, so a reader who found the project on
   GitHub can write without going to the site first.
