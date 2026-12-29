@@ -472,7 +472,7 @@ dev = [
 
 [[package]]
 name = "fastapi"
-version = "0.168.4"
+version = "0.168.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -483,9 +483,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/22/6c/d99381b3fdd5762e1bde4242d4a1e104be4c5914f0f1d2acd841febc50ab/fastapi-0.168.4.tar.gz", hash = "sha256:20f79c987662b83fffef28c71b4893335f5019638e05ab99d9da7c836bed107a", size = 569264, upload-time = "2026-12-21T14:34:56.817Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/d7/01905eb5767d515e69ba920cb0d498ec5d7d496840b16a6a9619caa042a2/fastapi-0.168.5.tar.gz", hash = "sha256:7d3b4f4377ac398b9e5ccb4bce7aa51f59151b871c6589cb09d5f6ec13e49706", size = 574327, upload-time = "2026-12-25T15:27:15.002Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/39/36/29dcafbb49f78f9aa9b421c2f3594de4490cff8e69edeb464cdf4ce4b2ae/fastapi-0.168.4-py3-none-any.whl", hash = "sha256:93a769d406576581ac037d6f4b6a16f065b6a010f4749175a11a20506cafaf66", size = 165487, upload-time = "2026-12-21T14:34:55.367Z" },
+    { url = "https://files.pythonhosted.org/packages/53/a8/a3e5c64bf73a47ed5dcaebffa8f870e141cb764cc77315a99f88cf3e2962/fastapi-0.168.5-py3-none-any.whl", hash = "sha256:2abdef5085a70245d5e87ba742ef791abf14417879a9cd4471192712b967df64", size = 167103, upload-time = "2026-12-25T15:27:13.228Z" },
 ]
 
 [[package]]
@@ -1716,15 +1716,15 @@ wheels = [
 
 [[package]]
 name = "plotly"
-version = "7.2.0"
+version = "7.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "narwhals" },
     { name = "packaging" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/40/23/ed969530891a2fd44991f9d4c733ff349d87903b11d75366f1dee607f3ef/plotly-7.2.0.tar.gz", hash = "sha256:0c8299da0556ba9bf18d157f23982d189b627492a6c3cafba9d010b1b6ccb746", size = 6699266, upload-time = "2026-11-24T21:33:02.618Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/72/66/540ab3c6129c5a345a6259b31057488f215cecfccae35c4ce8f94c6436ba/plotly-7.3.0.tar.gz", hash = "sha256:5e7383be226e870a05d0fded519221073d4c28576fe798cf9b8dd209150924d6", size = 6660170, upload-time = "2026-12-23T20:30:41.767Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f8/43/86c04582164c54476d4dae5c053af82ba70b975f5babbf183ae6e51159b9/plotly-7.2.0-py3-none-any.whl", hash = "sha256:51ed86a5e71b0abfe4df9679a1da0564f9e7e93d5dc7cb35d433256b2cfce854", size = 9702562, upload-time = "2026-11-24T21:33:00.154Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/b3/1bb7b65d04080486c19069a2011dbb0efac4e6e427bb3b8d3f26e2d36626/plotly-7.3.0-py3-none-any.whl", hash = "sha256:b8f1723ead232c788fd26f1d49d2635d99f0040fc3b4a2544c4d90c490af6e95", size = 9670549, upload-time = "2026-12-23T20:30:38.649Z" },
 ]
 
 [[package]]
@@ -2371,14 +2371,14 @@ wheels = [
 
 [[package]]
 name = "types-jsonschema"
-version = "4.26.0.20261220"
+version = "4.26.0.20261224"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "referencing" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/60/e4/8de259f2ead845da9296625bc0fc0f735fb6f1a77db6d63451650ff5d86d/types_jsonschema-4.26.0.20261220.tar.gz", hash = "sha256:3fd93d54ea2883f3a059b658f5c7e1a4e6d8fd837fbc8e8dd08215061b85390b", size = 16923, upload-time = "2026-12-20T07:18:38.04Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/45/fe/a0ab19f7235ffc9ccc2b80bfe10f100462e15ca4fbc66c823a78b5cf2015/types_jsonschema-4.26.0.20261224.tar.gz", hash = "sha256:321740e318035b9321dd2eeff88e4314c1c8ccedcc7f339f6012394eefe5462f", size = 17088, upload-time = "2026-12-24T07:59:28.472Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3a/c3/692d33668b7479ed5d78b3d563df8ea6c9fb48f087fe6c53df33c19363dc/types_jsonschema-4.26.0.20261220-py3-none-any.whl", hash = "sha256:00cf3bb9c38d969e0c467a8679d7f85cc1dd0a1054b6e15ed98aad461ec1cf3e", size = 16160, upload-time = "2026-12-20T07:18:37.282Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/c5/01fcbd00777c3c1dd215c246c029346d1e6857ac9832aee43349520a5002/types_jsonschema-4.26.0.20261224-py3-none-any.whl", hash = "sha256:faaa88682c9d07540199c5b20f1ebeab11e826e3aa4448c8963c3b386929947a", size = 16197, upload-time = "2026-12-24T07:59:27.338Z" },
 ]
 
 [[package]]
