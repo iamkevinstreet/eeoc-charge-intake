@@ -4634,20 +4634,20 @@ wheels = [
 
 [[package]]
 name = "types-openpyxl"
-version = "3.1.5.20261227"
+version = "3.1.5.20261229"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/97/6a/2a63238972959cbe5f3dfab1041f170c1237cf2b336592bf2bc79f40edd2/types_openpyxl-3.1.5.20261227.tar.gz", hash = "sha256:819bdc8ea711f1e7cb1d4abf4fc245124cf5efe86ed426df90f1e1fd97874bd0", size = 103476, upload-time = "2026-12-27T07:55:43.388Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/33/d2/e2d0363966a94bb14b93a287a35c27af316a2ef0c54891b061ba5079e1b9/types_openpyxl-3.1.5.20261229.tar.gz", hash = "sha256:4c5d250e3369ae5cee926b3fcd834ce075afc23aeca735dc227afbe7b179fa09", size = 103732, upload-time = "2026-12-29T08:54:27.538Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/5b/a6b0fa397a2b6cbd1c7207e1651a2213d0acc674cca7c74c59940ccd80fd/types_openpyxl-3.1.5.20261227-py3-none-any.whl", hash = "sha256:7295b4a9f7e93ba2a03e55654f9bcca22137f0358baae824b0aa197963542e7e", size = 167017, upload-time = "2026-12-27T07:55:42.141Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/5c/ba5175678bd019787c0bca38a91e2a24fdd9f54ce706d725f59e5a23ff8d/types_openpyxl-3.1.5.20261229-py3-none-any.whl", hash = "sha256:fc72b27d505b032b5007511b554d4701866c0b51f2d545f8162cd07857962495", size = 167138, upload-time = "2026-12-29T08:54:26.69Z" },
 ]
 
 [[package]]
 name = "types-pyyaml"
-version = "6.0.12.20261226"
+version = "6.0.12.20261229"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ce/c7/6e1cda39a53d77b01199ff9d452847e16fe97783fa7ed6ab123803e482ff/types_pyyaml-6.0.12.20261226.tar.gz", hash = "sha256:bc72ae110960900c6538e9c1e734d8a79f322479984ed85a1dbd4e0198da20b1", size = 19596, upload-time = "2026-12-26T07:55:49.888Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8d/fa/8fc5e1e62199766c0f8adb36989f709061564b1b882ba3fe7153d46ac3ec/types_pyyaml-6.0.12.20261229.tar.gz", hash = "sha256:2b66296b12c4d482ef45177a6a3011bc6e2fb75b44cca14e772ceb39a669ffb4", size = 20001, upload-time = "2026-12-29T08:54:32.136Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e2/8c/26e67abaa05f50c0c69504cbc78450a9d0ac9421959c62bd2c2fcf206f5f/types_pyyaml-6.0.12.20261226-py3-none-any.whl", hash = "sha256:2d7464f60c2ebd63502e8498f3d5dd04c5eb36b22bf2610855ca9a73ed5809c3", size = 21583, upload-time = "2026-12-26T07:55:49.089Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/cd/a01a1b9e5fa0224127155b005f926c0742e4eb46b240fa1a38f0f831800c/types_pyyaml-6.0.12.20261229-py3-none-any.whl", hash = "sha256:2e12e227d5c8715aaa9347c150ea0605b04fbb86d136167cdd54341acc690a6f", size = 21604, upload-time = "2026-12-29T08:54:31.402Z" },
 ]
 
 [[package]]
