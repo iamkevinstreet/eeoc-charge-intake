@@ -5,7 +5,7 @@
 ########################################################################
 # Author:            Kevin Street
 # Created on:        2026-11-09
-# Last modified on:  2026-12-31
+# Last modified on:  2027-01-01
 #
 # Packages the loaders and the build command, and sets ruff, mypy and
 # pytest to the code standard. Airflow and the Databricks and Snowflake
@@ -27,8 +27,8 @@ dependencies = [
   "kds-logs>=0.8.0,<0.9",
   "kds-pipelines>=0.8.0,<0.9",
   # dlt supports DuckDB below 2.0, so the lock holds DuckDB 1.5.
-  "dlt[duckdb]==1.32.0",
-  "dbt-core==1.12.6",
+  "dlt[duckdb]==1.34.0",
+  "dbt-core==1.12.8",
   "dbt-duckdb==1.12.0",
   "jsonschema>=4.23",
   "openpyxl>=3.1",
